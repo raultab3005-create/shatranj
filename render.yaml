@@ -1,0 +1,22 @@
+# Render Blueprint — one-click deploy of the Stockfish engine server.
+# In Render: New → Blueprint → connect this repo. Render reads this file,
+# builds server/Dockerfile, and generates a random API_KEY for you.
+services:
+  - type: web
+    name: shatranj-engine
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    region: singapore # closest Render region to India for low latency
+    plan: starter # $7/mo, stays warm. Use "free" to trial (cold starts).
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: API_KEY
+        generateValue: true # Render creates a strong secret; copy it after deploy
+      - key: POOL_SIZE
+        value: "2"
+      - key: MAX_MOVETIME_MS
+        value: "4000"
+      - key: RATE_MAX
+        value: "60"

@@ -1,0 +1,17 @@
+{
+  "name": "shatranj-stockfish-server",
+  "version": "1.0.0",
+  "description": "Stockfish-as-a-service for the Shatranj app. Keeps the GPL engine off the client so the app can stay closed-source.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --check index.js && node --check engine.js && node --check middleware.js && node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

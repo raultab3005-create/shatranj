@@ -1,0 +1,27 @@
+name: shatranj
+description: Play for your city — India's chess arena. Grandmaster AI, city leagues.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  shared_preferences: ^2.2.3
+  chess: ^0.8.1
+  chess_vectors_flutter: ^1.0.20
+  http: ^1.2.0
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sounds/
